@@ -247,6 +247,7 @@ Public Class FormMain
             Catch ex As Exception
                 Log(ex, "清理自动更新文件失败")
             End Try
+            GetCoR()
             GetSystemInfo()
         End Sub, "Start Loader", ThreadPriority.Lowest)
 

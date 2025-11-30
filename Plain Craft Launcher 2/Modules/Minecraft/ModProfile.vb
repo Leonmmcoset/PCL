@@ -1,7 +1,6 @@
 ﻿Imports System.Net.Http
 Imports System.Security.Cryptography
 Imports System.IO
-Imports PCL.Core.App
 
 Public Module ModProfile
 
@@ -230,39 +229,29 @@ Public Module ModProfile
     ''' 新建档案
     ''' </summary>
     Public Sub CreateProfile()
-        Dim selectedAuthTypeNum As Integer? = Nothing '验证类型序号
+        Dim selectedAuthTypeNum As Integer? = Nothing '验证类型号
         RunInUiWait(Sub()
-                        Dim authTypeList As List(Of IMyRadio)
-                        If ProfileList.Any(Function(x) x.Type = McLoginType.Ms) Then
-                            authTypeList = New List(Of IMyRadio) From
-                            {
-                                New MyListItem With {
-                                    .Title = "正版验证",
-                                    .Type = MyListItem.CheckType.RadioBox,
-                                    .Logo = Logo.IconButtonAuth
-                                }, New MyListItem With {
-                                    .Title = "第三方验证",
-                                    .Type = MyListItem.CheckType.RadioBox,
-                                    .Logo = Logo.IconButtonThirdparty
-                                },
-                                New MyListItem With {
-                                    .Title = "离线验证",
-                                    .Type = MyListItem.CheckType.RadioBox,
-                                    .Logo = Logo.IconButtonOffline
-                                }
-                            }
-                        Else
-                            authTypeList = New List(Of IMyRadio) From
-                            {
-                                New MyListItem With {
-                                    .Title = "正版验证",
-                                    .Type = MyListItem.CheckType.RadioBox,
-                                    .Logo = Logo.IconButtonAuth
-                                }
-                            }
-                        End If
+                        Dim authTypeList As New List(Of IMyRadio) From {
+                        New MyListItem With {
+                            .Title = "正版验证",
+                            .Type = MyListItem.CheckType.RadioBox,
+                            .Logo = Logo.IconButtonAuth
+                        },
+                        New MyListItem With {
+                            .Title = "第三方验证",
+                            .Type = MyListItem.CheckType.RadioBox,
+                            .Logo = Logo.IconButtonThirdparty
+                        },
+                        New MyListItem With {
+                            .Title = "离线验证",
+                            .Type = MyListItem.CheckType.RadioBox,
+                            .Logo = Logo.IconButtonOffline
+                        }
+                    }
                         selectedAuthTypeNum = MyMsgBoxSelect(authTypeList, "新建档案 - 选择验证类型", "继续", "取消")
                     End Sub)
+        If selectedAuthTypeNum Is Nothing Then Exit Sub
+
         If selectedAuthTypeNum Is Nothing Then Exit Sub
         IsCreatingProfile = True
         If selectedAuthTypeNum = 0 Then '正版验证
@@ -728,7 +717,7 @@ Retry:
                 Next
                 Throw New Exception("未知错误（" & res & "）")
             Catch ex As Exception
-                If ex.GetType.Equals(GetType(TaskCanceledException)) Then
+                If ex.GetType.Equals(GetType(Tasks.TaskCanceledException)) Then
                     Hint("更改皮肤失败：与 Mojang 皮肤服务器的连接超时，请检查你的网络是否通畅！", HintType.Critical)
                 Else
                     Log(ex, "更改皮肤失败", LogLevel.Hint)

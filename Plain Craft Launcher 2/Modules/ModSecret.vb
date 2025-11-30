@@ -77,7 +77,7 @@ Friend Module ModSecret
     ''' </summary>
     ''' <param name="IsUpdate">是否为更新时启动</param>
     Public Sub ShowCEAnnounce(Optional IsUpdate As Boolean = False)
-        MyMsgBox($"你正在使用来自 PCL-Community 的 PCL 社区版本，遇到问题请不要向官方仓库反馈！
+        MyMsgBox($"你正在使用来自 PCL-Community 的 PCL 社区版本的无强制正版验证版本（LeonMMcoset编写），遇到问题请不要向官方仓库反馈！
 PCL-Community 及其成员与龙腾猫跃无从属关系，且均不会为您的使用做担保。
 
 如果你是意外下载的社区版，建议下载官方版 PCL 使用。
