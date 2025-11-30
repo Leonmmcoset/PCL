@@ -2,4 +2,3 @@
 	path = PCL.Core
 	url = https://github.com/LeonMMcoset/PCL.Core.git
 	branch = main
-	ignore = all
