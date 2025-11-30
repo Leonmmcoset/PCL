@@ -22,7 +22,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Images\icon.ico</ApplicationIcon>
-    <AssemblyTitle>Plain Craft Launcher Community Edition</AssemblyTitle>
+    <AssemblyTitle>Plain Craft Launcher Community Edition (No Auth)</AssemblyTitle>
     <Description>Minecraft 启动器 (作者: 龙腾猫跃; 经社区二次开发版本)</Description>
     <Product>Plain Craft Launcher Community Edition</Product>
     <Copyright>Copyright © 龙腾猫跃 2016. All Rights Reserved.</Copyright>
@@ -103,7 +103,6 @@
     <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
     <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
     <EnableDefaultPageItems>false</EnableDefaultPageItems>
-    <AssemblyName>PCL2.NoAuth</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="**\*.vb" Exclude="bin\**;obj\**;publish\**" />
@@ -112,8 +111,5 @@
     <Page Include="**\*.xaml" Exclude="bin\**;obj\**;@(ApplicationDefinition)" />
     <Resource Include="Images\**" />
     <Resource Include="Resources\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="My Project\Application.myapp" />
   </ItemGroup>
 </Project>
